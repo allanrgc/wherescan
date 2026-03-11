@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhereScan | Premium Flight Hunter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+    </div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph-fill ph-airplane-tilt"></i>
+                <h1>Where<span>Scan</span></h1>
+            </div>
+            <p class="subtitle">Encontre o menor valor absoluto. Em qualquer lugar.</p>
+        </header>
+
+        <!-- Search Box (Glassmorphism) -->
+        <section class="search-glass">
+            <form id="search-form" class="search-grid">
+                
+                <!-- Origin -->
+                <div class="input-group">
+                    <label for="origin"><i class="ph ph-map-pin"></i> Origem</label>
+                    <input type="text" id="origin" placeholder="De onde?" autocomplete="off" required>
+                    <input type="hidden" id="origin-skyid">
+                    <input type="hidden" id="origin-entityid">
+                    <div id="origin-suggestions" class="autocomplete-dropdown hidden"></div>
+                </div>
+
+                <!-- Destination -->
+                <div class="input-group">
+                    <label for="destination"><i class="ph ph-map-pin-line"></i> Destino</label>
+                    <input type="text" id="destination" placeholder="Para onde?" autocomplete="off" required>
+                    <input type="hidden" id="destination-skyid">
+                    <input type="hidden" id="destination-entityid">
+                    <div id="destination-suggestions" class="autocomplete-dropdown hidden"></div>
+                </div>
+
+                <!-- Dates -->
+                <div class="input-group">
+                    <label for="date-outbound"><i class="ph ph-calendar-blank"></i> Ida</label>
+                    <input type="date" id="date-outbound" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="date-return"><i class="ph ph-calendar-check"></i> Volta (Opcional)</label>
+                    <input type="date" id="date-return">
+                </div>
+
+                <!-- Adults -->
+                <div class="input-group input-small">
+                    <label for="adults"><i class="ph ph-users"></i> Passageiros</label>
+                    <input type="number" id="adults" min="1" max="9" value="1" required>
+                </div>
+
+                <!-- Submit -->
+                <div class="input-group btn-group">
+                    <button type="submit" id="btn-search" class="glow-button">
+                        <i class="ph ph-magnifying-glass"></i> Caçar Preços
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Period Scan Section -->
+        <section class="period-scan-glass">
+            <h3><i class="ph ph-binoculars"></i> Varredura Inteligente por Período</h3>
+            <p class="period-desc">Selecione origem e destino acima, depois clique no período desejado. Vamos escanear várias datas e trazer o dia mais barato para voar.</p>
+            <div class="period-buttons">
+                <button class="period-btn" data-months="1">
+                    <i class="ph ph-calendar"></i> 1 Mês
+                </button>
+                <button class="period-btn" data-months="2">
+                    <i class="ph ph-calendar"></i> 2 Meses
+                </button>
+                <button class="period-btn" data-months="3">
+                    <i class="ph ph-calendar"></i> 3 Meses
+                </button>
+                <button class="period-btn featured" data-months="6">
+                    <i class="ph ph-star"></i> 6 Meses
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-state" class="hidden">
+            <div class="loader-plane">
+                <i class="ph-fill ph-airplane-tilt"></i>
+            </div>
+            <h3 id="loading-title">Buscando nas profundezas das companhias aéreas...</h3>
+            <p id="loading-subtitle">Ignorando as taxas escondidas, trazendo o menor preço possível.</p>
+            <div id="scan-progress" class="hidden">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <p id="scan-status" class="scan-status-text"></p>
+            </div>
+        </section>
+
+        <!-- Results Section (Single Date) -->
+        <section id="results-section" class="hidden">
+            <div class="results-header">
+                <h2><i class="ph-fill ph-ticket"></i> Melhores Opções Encontradas</h2>
+                <span id="results-count" class="badge">0 voos</span>
+            </div>
+            
+            <div id="flights-container" class="flights-list">
+                <!-- Flight Cards will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- Results Section (Period Scan) -->
+        <section id="scan-results-section" class="hidden">
+            <div class="results-header">
+                <h2><i class="ph-fill ph-calendar-star"></i> Melhores Dias para Voar</h2>
+                <span id="scan-results-count" class="badge">0 datas</span>
+            </div>
+            
+            <div id="scan-container" class="flights-list">
+                <!-- Scan result cards injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

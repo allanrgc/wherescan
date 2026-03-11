@@ -1,0 +1,20 @@
+[
+  {"name": "Bilbao Airport", "city": "Bilbao", "country": "Spain", "iata": "BIO"},
+  {"name": "Malaga Airport", "city": "Malaga", "country": "Spain", "iata": "AGP"},
+  {"name": "Vitoria Airport", "city": "Vitoria-Gasteiz", "country": "Spain", "iata": "VIT"},
+  {"name": "Bordeaux-Merignac Airport", "city": "Bordeaux", "country": "France", "iata": "BOD"},
+  {"name": "Lisbon Portela Airport", "city": "Lisbon", "country": "Portugal", "iata": "LIS"},
+  {"name": "Francisco Sa Carneiro Airport", "city": "Porto", "country": "Portugal", "iata": "OPO"},
+  {"name": "Adolfo Suarez Madrid-Barajas Airport", "city": "Madrid", "country": "Spain", "iata": "MAD"},
+  {"name": "Josep Tarradellas Barcelona-El Prat Airport", "city": "Barcelona", "country": "Spain", "iata": "BCN"},
+  {"name": "Charles de Gaulle Airport", "city": "Paris", "country": "France", "iata": "CDG"},
+  {"name": "Orly Airport", "city": "Paris", "country": "France", "iata": "ORY"},
+  {"name": "Heathrow Airport", "city": "London", "country": "United Kingdom", "iata": "LHR"},
+  {"name": "Gatwick Airport", "city": "London", "country": "United Kingdom", "iata": "LGW"},
+  {"name": "Sao Paulo-Guarulhos International Airport", "city": "Sao Paulo", "country": "Brazil", "iata": "GRU"},
+  {"name": "Congonhas Airport", "city": "Sao Paulo", "country": "Brazil", "iata": "CGH"},
+  {"name": "Rio de Janeiro-Galeao International Airport", "city": "Rio de Janeiro", "country": "Brazil", "iata": "GIG"},
+  {"name": "Santos Dumont Airport", "city": "Rio de Janeiro", "country": "Brazil", "iata": "SDU"},
+  {"name": "Eurico de Aguiar Salles Airport", "city": "Vitoria", "country": "Brazil", "iata": "VIX"},
+  {"name": "John F. Kennedy International Airport", "city": "New York", "country": "United States", "iata": "JFK"}
+]
